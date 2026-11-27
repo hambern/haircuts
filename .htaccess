@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Förhindra direktåtkomst till känsliga filer och mappar via webbläsaren
+RewriteRule ^(vendor|controllers|models|views|config\.php|\.git|composer\.(json|lock)) - [F,L,NC]
+
+# Om anropet inte är till en fysisk fil eller mapp, skicka allt till index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
